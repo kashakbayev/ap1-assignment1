@@ -45,3 +45,13 @@ func (l *Library) ReturnBook(id string) error {
 	l.Books[id] = b
 	return nil
 }
+
+func (l *Library) ListAvailableBooks() []Book {
+	books := make([]Book, 0)
+	for _, book := range l.Books {
+		if !book.IsBorrowed {
+			books = append(books, book)
+		}
+	}
+	return books
+}
