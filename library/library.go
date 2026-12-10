@@ -17,3 +17,17 @@ func (l *Library) AddBook(b Book) error {
 	l.Books[b.ID] = b
 	return nil
 }
+
+func (l *Library) BorrowBook(id string) error {
+	b, found := l.Books[id]
+	if found {
+		if b.IsBorrowed {
+			return fmt.Errorf("book with ID %s is already borrowed", id)
+		}
+	} else {
+		return fmt.Errorf("book with ID %s does not exist", id)
+	}
+	b.IsBorrowed = true
+	l.Books[id] = b
+	return nil
+}
