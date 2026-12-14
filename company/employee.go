@@ -1,6 +1,28 @@
 package company
 
+import "fmt"
+
 type Employee interface {
 	GetDetails() string
 }
 
+type FullTimeEmployee struct {
+	ID            uint64
+	Name          string
+	MonthlySalary float64
+}
+
+type PartTimeEmployee struct {
+	ID          uint64
+	Name        string
+	HourlyRate  float64
+	HoursWorked int
+}
+
+func (e FullTimeEmployee) GetDetails() string {
+	return fmt.Sprintf("Fulltime Employee with ID: %d;\nName: %s;\nMonthly salary: %.2f", e.ID, e.Name, e.MonthlySalary)
+}
+
+func (e PartTimeEmployee) GetDetails() string {
+	return fmt.Sprintf("Parttime Employee with ID: %d;\nName: %s;\nHour Rate: %.2f;\nWorked hours: %d", e.ID, e.Name, e.HourlyRate, e.HoursWorked)
+}
