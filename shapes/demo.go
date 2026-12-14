@@ -7,9 +7,9 @@ func Demo() {
 	c := Circle{Radius: 3.0}
 	s := Square{Side: 5}
 	t := Triangle{SideA: 3.0, SideB: 4.0, SideC: 5.0}
-	shape := []Shape{r, c, s, t}
+	shapeList := []Shape{r, c, s, t}
 
-	for _, sh := range shape {
+	for _, sh := range shapeList {
 		name := ""
 
 		switch sh.(type) {
