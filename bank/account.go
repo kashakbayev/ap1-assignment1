@@ -31,3 +31,7 @@ func (b *BankAccount) Withdraw(amount float64) error {
 
 	return fmt.Errorf("amount must be more than 0")
 }
+
+func (b *BankAccount) GetBalance() float64 {
+	return b.Balance
+}
